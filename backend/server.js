@@ -1,5 +1,7 @@
 const { env, validateEnv } = require('./config/env');
 const { connectDB, disconnectDB } = require('./config/db');
+const User = require('./models/User');
+const Student = require('./models/Student');
 const app = require('./app');
 
 let server;
@@ -8,6 +10,7 @@ const startServer = async () => {
   try {
     validateEnv();
     await connectDB();
+    await Promise.all([User.createIndexes(), Student.createIndexes()]);
 
     server = app.listen(env.PORT, () => {
       console.log(

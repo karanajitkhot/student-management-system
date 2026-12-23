@@ -6,26 +6,30 @@ const parseOrigins = (value) => {
   if (!value) return ['http://localhost:5173'];
   return value
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 };
+
+const isProduction = process.env.NODE_ENV === 'production';
+const cookieSameSite = process.env.COOKIE_SAME_SITE || (isProduction ? 'none' : 'lax');
+const cookieSecure =
+  process.env.COOKIE_SECURE !== undefined
+    ? process.env.COOKIE_SECURE === 'true'
+    : isProduction || cookieSameSite === 'none';
 
 const env = {
   PORT: Number(process.env.PORT) || 5000,
   NODE_ENV: process.env.NODE_ENV || 'development',
-  isProduction: process.env.NODE_ENV === 'production',
+  isProduction,
   isTest: process.env.NODE_ENV === 'test',
   MONGO_URI: process.env.MONGO_URI || '',
   MONGO_DB_NAME: process.env.MONGO_DB_NAME || 'studentDB',
   JWT_SECRET: process.env.JWT_SECRET || '',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
   COOKIE_NAME: process.env.COOKIE_NAME || 'sms_token',
-  COOKIE_SAME_SITE: process.env.COOKIE_SAME_SITE || 'lax',
-  COOKIE_SECURE:
-    process.env.COOKIE_SECURE !== undefined
-      ? process.env.COOKIE_SECURE === 'true'
-      : process.env.NODE_ENV === 'production',
-  CLIENT_URL: process.env.CLIENT_URL || 'http://localhost:5173',
+  COOKIE_SAME_SITE: cookieSameSite,
+  COOKIE_SECURE: cookieSecure,
+  CLIENT_URL: (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, ''),
   ALLOWED_ORIGINS: parseOrigins(process.env.CLIENT_URL),
 };
 
