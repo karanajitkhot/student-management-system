@@ -1,8 +1,4 @@
-/* ============================================================================
-   OBSIDIAN GARDEN — ARCHITECTURAL BOTANICAL STYLESHEET
-   Every surface, border, type scale, interaction, and motion cue is tuned
-   for calm architectural elegance and WCAG-comfortable long-session use.
-   ============================================================================ */
+/* Base styles */
 
 *,
 *::before,
@@ -81,9 +77,7 @@ button:disabled {
   border-radius: 99px;
 }
 
-/* ============================================================================
-   TOPOGRAPHIC BACKDROP & SESSION LOADER
-   ============================================================================ */
+/* Background & session loader */
 
 .topo-backdrop {
   position: fixed;
@@ -117,9 +111,7 @@ button:disabled {
   letter-spacing: 0.01em;
 }
 
-/* ============================================================================
-   BUTTONS
-   ============================================================================ */
+/* Buttons */
 
 .btn {
   display: inline-flex;
@@ -214,9 +206,7 @@ button:disabled {
   color: var(--danger);
 }
 
-/* ============================================================================
-   CARDS & SURFACES
-   ============================================================================ */
+/* Cards */
 
 .card {
   background: var(--bg-surface);
@@ -269,9 +259,7 @@ button:disabled {
   opacity: 1;
 }
 
-/* ============================================================================
-   FORMS & INPUTS
-   ============================================================================ */
+/* Forms & inputs */
 
 .form-group {
   display: flex;
@@ -398,9 +386,7 @@ button:disabled {
   transition: background-color var(--transition-fast);
 }
 
-/* ============================================================================
-   BADGES & BOTANICAL AVATARS
-   ============================================================================ */
+/* Badges & avatars */
 
 .badge {
   display: inline-flex;
@@ -505,9 +491,7 @@ button:disabled {
   border: 1px solid var(--danger-border);
 }
 
-/* ============================================================================
-   THREE-MODE THEME SWITCHER (LIGHT / DARK / SYSTEM)
-   ============================================================================ */
+/* Theme switcher */
 
 .theme-segmented {
   display: inline-flex;
@@ -581,9 +565,7 @@ button:disabled {
   border-color: rgba(194, 154, 112, 0.3);
 }
 
-/* ============================================================================
-   OBSIDIAN GARDEN — TWO-COLUMN ARCHITECTURAL AUTH LAYOUT (54% / 46%)
-   ============================================================================ */
+/* Auth split layout */
 
 .og-auth-split {
   display: grid;
@@ -900,9 +882,7 @@ button:disabled {
   border-bottom-color: var(--accent-bronze);
 }
 
-/* ============================================================================
-   APPLICATION SHELL (SIDEBAR & TOPBAR)
-   ============================================================================ */
+/* App shell (sidebar & topbar) */
 
 .app-shell {
   display: flex;
@@ -1260,9 +1240,7 @@ button:disabled {
   flex: 1;
 }
 
-/* ============================================================================
-   DASHBOARD — EDITORIAL OBSIDIAN GARDEN
-   ============================================================================ */
+/* Dashboard */
 
 .og-hero-folio {
   position: relative;
@@ -1607,9 +1585,7 @@ button:disabled {
   margin: 2px 0;
 }
 
-/* ============================================================================
-   STUDENT DIRECTORY, TABLE, CARDS, BULK DOCK
-   ============================================================================ */
+/* Cards */
 
 .page-header-row {
   display: flex;
@@ -2038,9 +2014,7 @@ button:disabled {
   background: rgba(229, 231, 220, 0.1);
 }
 
-/* ============================================================================
-   STUDENT DOSSIER DETAIL & 404 FOLIO
-   ============================================================================ */
+/* Student directory & table */
 
 .dossier-card {
   position: relative;
@@ -2150,9 +2124,7 @@ button:disabled {
   margin-bottom: 24px;
 }
 
-/* ============================================================================
-   MODALS, COMMAND PALETTE, TOASTS, EMPTY/LOADING STATES
-   ============================================================================ */
+/* Modals, command palette & toasts */
 
 .modal-backdrop,
 .cmd-backdrop {
@@ -2472,9 +2444,7 @@ button:disabled {
   }
 }
 
-/* ============================================================================
-   RESPONSIVE BREAKPOINTS
-   ============================================================================ */
+/* Responsive layout */
 
 @media (max-width: 1180px) {
   .og-auth-left {

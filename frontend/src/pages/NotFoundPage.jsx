@@ -22,7 +22,7 @@ export default function NotFoundPage() {
         <div className="notfound-code">404</div>
         <h1 className="notfound-title">Page Not Found</h1>
         <p className="notfound-copy">
-          The passage you requested could not be located within this academic workspace.
+          Sorry, we couldn&apos;t find the page you&apos;re looking for.
         </p>
         <Link to="/dashboard" className="btn btn-primary">
           <ArrowLeft size={16} />

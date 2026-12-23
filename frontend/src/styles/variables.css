@@ -1,8 +1,4 @@
-/* ============================================================================
-   OBSIDIAN GARDEN — ARCHITECTURAL BOTANICAL DESIGN TOKENS
-   Light: Warm Limestone, Sage Mist, Forest Green, Muted Bronze, Deep Olive
-   Dark:  Obsidian Botanical, Forest Charcoal, Soft Sage, Aged Bronze, Warm Ivory
-   ============================================================================ */
+/* Theme tokens (light) */
 
 :root,
 [data-theme='light'] {
@@ -117,11 +113,7 @@
   --transition-base: 240ms var(--ease-architectural);
 }
 
-/* ============================================================================
-   DARK MODE — OBSIDIAN BOTANICAL
-   Obsidian Botanical #171E19 | Forest Charcoal #222C25 | Soft Sage #9CB8A0
-   Aged Bronze #C29A70 | Warm Ivory #E5E7DC
-   ============================================================================ */
+/* Theme tokens (light) */
 [data-theme='dark'] {
   --bg-app: #171e19;            /* Obsidian Botanical */
   --bg-secondary: #1c241f;      /* Deep Courtyard */

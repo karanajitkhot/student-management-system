@@ -1,9 +1,6 @@
 import { motion } from 'motion/react';
 
-/**
- * Custom Obsidian Garden architectural-botanical brand emblem.
- * Combines a classical stone arch with a minimalist central botanical rib.
- */
+// Arch + botanical leaf emblem
 export function BrandEmblem({ size = 40, variant = 'sidebar' }) {
   const isLight = variant === 'light';
   const strokeArch = isLight ? '#A47751' : '#C29A70';
@@ -65,10 +62,7 @@ export function BrandEmblem({ size = 40, variant = 'sidebar' }) {
   );
 }
 
-/**
- * Architectural conservatory arch with subtle botanical linework
- * used inside the Login / Register sanctuary frame.
- */
+// Decorative arch & leaf line art for the auth panel
 export function ArchitecturalSanctuaryArt() {
   return (
     <svg
@@ -216,9 +210,7 @@ export function ArchitecturalSanctuaryArt() {
   );
 }
 
-/**
- * Delicate architectural-botanical corner sprig used sparingly on hero headers and dossiers.
- */
+// Subtle corner sprig accent
 export function BotanicalSprig({ className = '' }) {
   return (
     <svg
@@ -263,9 +255,7 @@ export function BotanicalSprig({ className = '' }) {
   );
 }
 
-/**
- * Ultra-subtle topographic contour line backdrop for the main workspace.
- */
+// Subtle contour lines in the background
 export function TopographicBackdrop() {
   return (
     <svg

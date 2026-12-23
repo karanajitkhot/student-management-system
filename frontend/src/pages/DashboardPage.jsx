@@ -167,8 +167,8 @@ export default function DashboardPage() {
           </div>
           <h1 className="og-hero-title">Good to see you, {firstName}.</h1>
           <p className="og-hero-subtitle">
-            Live academic telemetry from your database. Press <kbd className="cmd-kbd">Ctrl+K</kbd>{' '}
-            anytime to locate a student record or run an action.
+            Live overview of your student records. Press <kbd className="cmd-kbd">Ctrl+K</kbd>{' '}
+            anytime to jump to a student or run a quick action.
           </p>
         </div>
 
