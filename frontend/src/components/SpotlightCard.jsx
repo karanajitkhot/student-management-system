@@ -31,3 +31,4 @@ export default function SpotlightCard({ children, className = '', index = 0, sty
     </motion.div>
   );
 }
+

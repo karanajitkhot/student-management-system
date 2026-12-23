@@ -27,3 +27,4 @@ export default function AnimatedCounter({ value = 0, suffix = '', decimals = 0 }
 
   return <motion.span>{display}</motion.span>;
 }
+

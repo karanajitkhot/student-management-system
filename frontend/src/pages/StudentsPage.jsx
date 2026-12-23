@@ -240,8 +240,9 @@ export default function StudentsPage() {
     <div>
       <div className="page-header-row">
         <div>
-          <h1>Student Directory</h1>
-          <p>Search, filter, bulk-manage, and export live MongoDB student records.</p>
+          <span className="og-form-kicker" style={{ marginBottom: 4 }}>Academic Records</span>
+          <h1 className="og-page-title">Student Directory</h1>
+          <p>Search, filter, bulk-manage, and export live database records.</p>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <motion.button

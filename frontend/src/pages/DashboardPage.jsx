@@ -10,7 +10,6 @@ import {
   ArrowRight,
   RefreshCw,
   Download,
-  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -25,6 +24,7 @@ import StudentFormModal from '../components/StudentFormModal';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
 import { DashboardSkeleton } from '../components/LoadingSkeleton';
+import { BotanicalSprig } from '../components/BotanicalArt';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -143,92 +143,99 @@ export default function DashboardPage() {
       : 0;
   const firstName = user?.name?.split(' ')[0] || 'there';
 
+  const formattedDate = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(new Date());
+
   return (
     <div>
+      {/* Editorial Architectural Welcome Header */}
       <motion.section
-        className="hero-banner aurora-banner"
-        initial={{ opacity: 0, y: 14, scale: 0.99 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        className="og-hero-folio"
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="aurora-glow aurora-glow-1" aria-hidden="true" />
-        <div className="aurora-glow aurora-glow-2" aria-hidden="true" />
-
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <div className="hero-eyebrow">
-            <Sparkles size={13} />
-            Live MongoDB Command Center
+        <BotanicalSprig className="og-hero-sprig" />
+        <div className="og-hero-copy">
+          <div className="og-hero-kicker">
+            <span className="og-kicker-line" />
+            <span>{formattedDate}</span>
           </div>
-          <h1>Welcome back, {firstName}</h1>
-          <p>
-            Track enrollment velocity, slice students by department or semester, and press{' '}
-            <kbd className="hero-kbd">Ctrl+K</kbd> anytime to jump straight to any record.
+          <h1 className="og-hero-title">Good to see you, {firstName}.</h1>
+          <p className="og-hero-subtitle">
+            Live academic telemetry from your database. Press <kbd className="cmd-kbd">Ctrl+K</kbd>{' '}
+            anytime to locate a student record or run an action.
           </p>
         </div>
-        <div className="hero-actions" style={{ position: 'relative', zIndex: 1 }}>
+
+        <div className="hero-actions">
           <motion.button
             type="button"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.96 }}
-            className="btn btn-hero"
+            whileTap={{ scale: 0.97 }}
+            className="btn btn-primary"
             onClick={() => {
               setEditingStudent(null);
               setFormOpen(true);
             }}
           >
-            <Plus size={18} />
-            Quick Add Student
+            <Plus size={17} />
+            Add Student
           </motion.button>
           <motion.button
             type="button"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.96 }}
-            className="btn btn-hero-ghost"
+            whileTap={{ scale: 0.97 }}
+            className="btn btn-secondary"
             onClick={handleExport}
             disabled={exporting || summary.totalStudents === 0}
           >
-            <Download size={16} />
+            <Download size={15} />
             {exporting ? 'Exporting…' : 'Export CSV'}
           </motion.button>
         </div>
       </motion.section>
 
-      <section className="stats-grid" aria-label="Key metrics">
+      {/* Live KPI Strip */}
+      <section className="stats-grid" aria-label="Key academic metrics">
         <StatCard
           label="Total Students"
           value={summary.totalStudents}
-          hint="All records under your account"
+          hint="Scoped to your account"
           icon={Users}
-          tone="indigo"
+          tone="forest"
           index={0}
         />
         <StatCard
-          label="Active Students"
+          label="Active Standing"
           value={summary.activeStudents}
           hint={summary.totalStudents > 0 ? `${activePct}% of total enrollment` : 'No enrollments yet'}
           icon={UserCheck}
-          tone="emerald"
+          tone="sage"
           index={1}
         />
         <StatCard
-          label="Inactive Students"
+          label="Inactive Standing"
           value={summary.inactiveStudents}
           hint={summary.totalStudents > 0 ? `${100 - activePct}% of total enrollment` : 'No inactive records'}
           icon={UserX}
-          tone="amber"
+          tone="bronze"
           index={2}
         />
         <StatCard
           label="Courses / Depts."
           value={summary.totalCourses}
           secondValue={summary.totalDepartments}
-          hint="Active academic programs"
+          hint="Distinct academic units"
           icon={BookOpen}
-          tone="violet"
+          tone="olive"
           index={3}
         />
       </section>
 
+      {/* Analytics Row */}
       <section className="dashboard-grid-3">
         <StatusDonutChart
           active={summary.activeStudents}
@@ -236,66 +243,76 @@ export default function DashboardPage() {
         />
         <DistributionChart
           title="Course Distribution"
-          subtitle="Live student counts by course"
+          subtitle="Live student counts by program"
           items={stats?.courseDistribution || []}
           total={summary.totalStudents}
         />
         <DistributionChart
           title="Department Distribution"
-          subtitle="Live student counts by department"
+          subtitle="Live student counts by faculty"
           items={stats?.departmentDistribution || []}
           total={summary.totalStudents}
         />
       </section>
 
-      <motion.section
-        className="card"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.36, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="panel-header">
-          <div>
-            <h3 className="panel-title">Recently Added Students</h3>
-            <p className="panel-subtitle">Latest 5 records · Click any status badge to toggle live</p>
+      {/* Recent Records + Semester Distribution */}
+      <section className="dashboard-bottom-grid">
+        <motion.div
+          className="card architectural-panel"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.36, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="panel-header">
+            <div>
+              <h3 className="panel-title">Recently Added Students</h3>
+              <p className="panel-subtitle">Latest 5 records · Click status to toggle standing</p>
+            </div>
+            <Link to="/students" className="btn btn-secondary btn-sm">
+              Full Directory
+              <ArrowRight size={14} />
+            </Link>
           </div>
-          <Link to="/students" className="btn btn-secondary btn-sm">
-            Manage All
-            <ArrowRight size={15} />
-          </Link>
-        </div>
 
-        {(stats?.recentStudents || []).length === 0 ? (
-          <EmptyState
-            title="No students added yet"
-            description="Create your first student record to unlock live analytics and directory management."
-            action={
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => {
-                  setEditingStudent(null);
-                  setFormOpen(true);
-                }}
-              >
-                <Plus size={17} />
-                Add First Student
-              </button>
-            }
-          />
-        ) : (
-          <StudentTable
-            students={stats.recentStudents}
-            compact
-            onToggleStatus={handleToggleStatus}
-            onEdit={(student) => {
-              setEditingStudent(student);
-              setFormOpen(true);
-            }}
-            onDelete={(student) => setDeleteTarget(student)}
-          />
-        )}
-      </motion.section>
+          {(stats?.recentStudents || []).length === 0 ? (
+            <EmptyState
+              title="No students added yet"
+              description="Create your first student record to unlock live analytics and directory management."
+              action={
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => {
+                    setEditingStudent(null);
+                    setFormOpen(true);
+                  }}
+                >
+                  <Plus size={16} />
+                  Add First Student
+                </button>
+              }
+            />
+          ) : (
+            <StudentTable
+              students={stats.recentStudents}
+              compact
+              onToggleStatus={handleToggleStatus}
+              onEdit={(student) => {
+                setEditingStudent(student);
+                setFormOpen(true);
+              }}
+              onDelete={(student) => setDeleteTarget(student)}
+            />
+          )}
+        </motion.div>
+
+        <DistributionChart
+          title="Semester Breakdown"
+          subtitle="Cohort distribution across terms"
+          items={stats?.semesterDistribution || []}
+          total={summary.totalStudents}
+        />
+      </section>
 
       <StudentFormModal
         isOpen={formOpen}

@@ -1,113 +1,208 @@
-:root {
-  /* Fonts */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+/* ============================================================================
+   OBSIDIAN GARDEN — ARCHITECTURAL BOTANICAL DESIGN TOKENS
+   Light: Warm Limestone, Sage Mist, Forest Green, Muted Bronze, Deep Olive
+   Dark:  Obsidian Botanical, Forest Charcoal, Soft Sage, Aged Bronze, Warm Ivory
+   ============================================================================ */
 
-  /* Surfaces */
-  --bg-app: #f4f6fb;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f8fafc;
-  --bg-sidebar: #0c1222;
-  --bg-sidebar-elevated: rgba(255, 255, 255, 0.06);
+:root,
+[data-theme='light'] {
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Text */
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-inverse: #f8fafc;
-  --text-sidebar: #cbd5e1;
-  --text-sidebar-muted: #94a3b8;
+  /* Core Palette — Light Mode (Warm Limestone / Sage Mist) */
+  --bg-app: #f0f0e7;            /* Warm Limestone */
+  --bg-secondary: #e7eadf;      /* Pressed Limestone */
+  --bg-surface: #f7f6f0;        /* Sunlit Parchment Stone (not pure white) */
+  --bg-elevated: #faf9f4;       /* Raised Limestone Folio */
+  --bg-sage: #dde3d6;           /* Sage Mist */
+  --bg-input: #f5f4ee;
+  --bg-table-head: #e6eae0;
+  --bg-hover: rgba(54, 87, 74, 0.055);
+  --bg-selected: rgba(54, 87, 74, 0.095);
 
-  /* Brand & Accent */
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-soft: #eef2ff;
-  --primary-ring: rgba(79, 70, 229, 0.22);
-  --accent: #7c3aed;
-  --gradient-brand: linear-gradient(135deg, #4f46e5 0%, #6d28d9 55%, #7c3aed 100%);
-  --gradient-soft: linear-gradient(135deg, rgba(79, 70, 229, 0.09) 0%, rgba(124, 58, 237, 0.05) 100%);
+  /* Architectural Sidebar — Deep Olive Conservatory */
+  --bg-sidebar: #222c25;
+  --bg-sidebar-subtle: rgba(229, 231, 220, 0.065);
+  --bg-sidebar-border: rgba(194, 154, 112, 0.18);
+  --text-sidebar: #d7dcd0;
+  --text-sidebar-muted: #9aa798;
+  --text-sidebar-strong: #eceee6;
 
-  /* Semantic */
-  --success: #059669;
-  --success-bg: #ecfdf5;
-  --success-border: #a7f3d0;
-  --warning: #d97706;
-  --warning-bg: #fffbeb;
-  --warning-border: #fde68a;
-  --danger: #dc2626;
-  --danger-hover: #b91c1c;
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
-  --info: #0284c7;
-  --info-bg: #f0f9ff;
+  /* Typography Ink */
+  --text-primary: #29342d;      /* Deep Olive (WCAG AAA on #F0F0E7) */
+  --text-secondary: #435247;    /* Muted Olive-Slate */
+  --text-muted: #5d6c61;        /* Botanical Stone Gray (AA compliant) */
+  --text-on-accent: #f4f4ec;
 
-  /* Borders */
-  --border-light: #e2e8f0;
-  --border-subtle: #edf2f7;
-  --border-focus: #6366f1;
+  /* Brand Accents */
+  --accent-primary: #36574a;        /* Forest Green */
+  --accent-primary-hover: #2b463b;
+  --accent-primary-soft: rgba(54, 87, 74, 0.11);
+  --accent-primary-ring: rgba(54, 87, 74, 0.22);
 
-  /* Radii */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --accent-bronze: #a47751;         /* Muted Bronze */
+  --accent-bronze-hover: #8d6341;
+  --accent-bronze-soft: rgba(164, 119, 81, 0.13);
+  --accent-bronze-line: rgba(164, 119, 81, 0.36);
+
+  --accent-sage: #6d8572;
+  --accent-sage-soft: #dde3d6;
+
+  /* Semantic States */
+  --success: #2f5e48;
+  --success-bg: #dce8df;
+  --success-border: rgba(47, 94, 72, 0.28);
+
+  --warning: #8f6338;
+  --warning-bg: #efe4d5;
+  --warning-border: rgba(143, 99, 56, 0.3);
+
+  --danger: #8e3b35;
+  --danger-hover: #742f2a;
+  --danger-bg: #f1dfdc;
+  --danger-border: rgba(142, 59, 53, 0.3);
+
+  /* Borders & Rules */
+  --border-light: rgba(41, 52, 45, 0.13);
+  --border-subtle: rgba(41, 52, 45, 0.08);
+  --border-strong: rgba(41, 52, 45, 0.22);
+  --border-focus: #36574a;
+
+  /* Architectural Shadows (warm olive tint, never harsh black) */
+  --shadow-xs: 0 1px 2px rgba(41, 52, 45, 0.05);
+  --shadow-sm: 0 3px 10px rgba(41, 52, 45, 0.06), 0 1px 2px rgba(41, 52, 45, 0.04);
+  --shadow-md: 0 12px 32px rgba(41, 52, 45, 0.085), 0 2px 6px rgba(41, 52, 45, 0.04);
+  --shadow-lg: 0 24px 58px rgba(23, 30, 25, 0.16), 0 4px 14px rgba(23, 30, 25, 0.07);
+  --shadow-primary: 0 8px 22px rgba(54, 87, 74, 0.24);
+
+  /* Charts */
+  --chart-1: #36574a;   /* Forest Green */
+  --chart-2: #a47751;   /* Muted Bronze */
+  --chart-3: #5b7967;   /* Laurel Green */
+  --chart-4: #7e8d77;   /* Lichen Sage */
+  --chart-5: #8b6a4f;   /* Warm Umber */
+  --chart-6: #4a6359;   /* Moss Slate */
+  --ring-track: #d9dfd1;
+  --donut-active: #36574a;
+  --donut-inactive: #a47751;
+
+  /* Overlays & Surfaces */
+  --topbar-bg: rgba(240, 240, 231, 0.88);
+  --backdrop-bg: rgba(23, 30, 25, 0.48);
+  --spotlight-color: rgba(164, 119, 81, 0.085);
+  --ambient-glow-1: rgba(54, 87, 74, 0.075);
+  --ambient-glow-2: rgba(164, 119, 81, 0.08);
+  --contour-stroke: rgba(54, 87, 74, 0.085);
+  --arch-stroke: rgba(164, 119, 81, 0.28);
+
+  /* Radii — Architectural (composed, crisp, never bubbly) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-arch: 220px 220px 14px 14px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07), 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14), 0 6px 18px rgba(15, 23, 42, 0.06);
-  --shadow-primary: 0 8px 20px rgba(79, 70, 229, 0.28);
-
   /* Layout */
-  --sidebar-width: 260px;
+  --sidebar-width: 264px;
   --topbar-height: 70px;
 
-  /* Ring Track */
-  --ring-track: #e8edf5;
-  --topbar-bg: rgba(255, 255, 255, 0.84);
-  --spotlight-color: rgba(79, 70, 229, 0.09);
-
-  /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* Motion Easing */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 160ms var(--ease-calm);
+  --transition-base: 240ms var(--ease-architectural);
 }
 
-/* Dark Theme Tokens */
+/* ============================================================================
+   DARK MODE — OBSIDIAN BOTANICAL
+   Obsidian Botanical #171E19 | Forest Charcoal #222C25 | Soft Sage #9CB8A0
+   Aged Bronze #C29A70 | Warm Ivory #E5E7DC
+   ============================================================================ */
 [data-theme='dark'] {
-  --bg-app: #070b14;
-  --bg-surface: #0f1629;
-  --bg-subtle: #141d35;
-  --bg-sidebar: #060a12;
-  --bg-sidebar-elevated: rgba(255, 255, 255, 0.06);
+  --bg-app: #171e19;            /* Obsidian Botanical */
+  --bg-secondary: #1c241f;      /* Deep Courtyard */
+  --bg-surface: #222c25;        /* Forest Charcoal */
+  --bg-elevated: #28342c;       /* Elevated Charcoal Slate */
+  --bg-sage: #2b382f;
+  --bg-input: #1c241f;
+  --bg-table-head: #1c241e;
+  --bg-hover: rgba(156, 184, 160, 0.065);
+  --bg-selected: rgba(156, 184, 160, 0.12);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --bg-sidebar: #131915;
+  --bg-sidebar-subtle: rgba(229, 231, 220, 0.055);
+  --bg-sidebar-border: rgba(194, 154, 112, 0.2);
+  --text-sidebar: #ccd2c5;
+  --text-sidebar-muted: #8a9789;
+  --text-sidebar-strong: #e5e7dc;
 
-  --primary-soft: rgba(99, 102, 241, 0.18);
-  --primary-ring: rgba(99, 102, 241, 0.34);
+  /* Typography Ink */
+  --text-primary: #e5e7dc;      /* Warm Ivory */
+  --text-secondary: #c2c9ba;    /* Soft Stone Ivory */
+  --text-muted: #98a496;        /* Muted Sage Gray (AA compliant on #222C25) */
+  --text-on-accent: #171e19;
 
-  --success-bg: rgba(16, 185, 129, 0.14);
-  --success-border: rgba(16, 185, 129, 0.35);
-  --warning-bg: rgba(245, 158, 11, 0.14);
-  --warning-border: rgba(245, 158, 11, 0.35);
-  --danger-bg: rgba(239, 68, 68, 0.14);
-  --danger-border: rgba(239, 68, 68, 0.35);
+  /* Brand Accents */
+  --accent-primary: #9cb8a0;        /* Soft Sage */
+  --accent-primary-hover: #b0cab3;
+  --accent-primary-soft: rgba(156, 184, 160, 0.14);
+  --accent-primary-ring: rgba(156, 184, 160, 0.26);
 
-  --border-light: rgba(148, 163, 184, 0.18);
-  --border-subtle: rgba(148, 163, 184, 0.11);
-  --border-focus: #818cf8;
+  --accent-bronze: #c29a70;         /* Aged Bronze */
+  --accent-bronze-hover: #d1ad86;
+  --accent-bronze-soft: rgba(194, 154, 112, 0.15);
+  --accent-bronze-line: rgba(194, 154, 112, 0.34);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+  --accent-sage: #9cb8a0;
+  --accent-sage-soft: rgba(156, 184, 160, 0.14);
 
-  --ring-track: rgba(148, 163, 184, 0.18);
-  --topbar-bg: rgba(15, 22, 41, 0.84);
-  --spotlight-color: rgba(129, 140, 248, 0.15);
+  /* Semantic States */
+  --success: #9bc4a4;
+  --success-bg: rgba(155, 196, 164, 0.13);
+  --success-border: rgba(155, 196, 164, 0.32);
+
+  --warning: #d4ae81;
+  --warning-bg: rgba(194, 154, 112, 0.15);
+  --warning-border: rgba(194, 154, 112, 0.34);
+
+  --danger: #d9958d;
+  --danger-hover: #e4aaa3;
+  --danger-bg: rgba(190, 92, 82, 0.16);
+  --danger-border: rgba(217, 149, 141, 0.32);
+
+  /* Borders */
+  --border-light: rgba(229, 231, 220, 0.11);
+  --border-subtle: rgba(229, 231, 220, 0.065);
+  --border-strong: rgba(229, 231, 220, 0.2);
+  --border-focus: #9cb8a0;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(7, 10, 8, 0.45);
+  --shadow-sm: 0 4px 12px rgba(7, 10, 8, 0.38);
+  --shadow-md: 0 14px 36px rgba(7, 10, 8, 0.48);
+  --shadow-lg: 0 26px 64px rgba(5, 8, 6, 0.65);
+  --shadow-primary: 0 8px 22px rgba(0, 0, 0, 0.36);
+
+  /* Charts */
+  --chart-1: #9cb8a0;   /* Soft Sage */
+  --chart-2: #c29a70;   /* Aged Bronze */
+  --chart-3: #7da188;   /* Moss Sage */
+  --chart-4: #a89f84;   /* Limestone Sand */
+  --chart-5: #889e90;   /* Mist Pine */
+  --chart-6: #b58c64;   /* Burnished Copper */
+  --ring-track: rgba(229, 231, 220, 0.1);
+  --donut-active: #9cb8a0;
+  --donut-inactive: #c29a70;
+
+  --topbar-bg: rgba(23, 30, 25, 0.88);
+  --backdrop-bg: rgba(9, 13, 10, 0.68);
+  --spotlight-color: rgba(194, 154, 112, 0.1);
+  --ambient-glow-1: rgba(156, 184, 160, 0.07);
+  --ambient-glow-2: rgba(194, 154, 112, 0.065);
+  --contour-stroke: rgba(156, 184, 160, 0.075);
+  --arch-stroke: rgba(194, 154, 112, 0.28);
 }
-

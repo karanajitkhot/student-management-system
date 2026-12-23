@@ -5,6 +5,7 @@ import { useToast } from '../context/ToastContext';
 import { studentService } from '../services/studentService';
 import { getErrorMessage } from '../services/api';
 import { getAvatarVariant, getInitials, formatDate } from '../components/helpers';
+import { BotanicalSprig } from '../components/BotanicalArt';
 import StudentFormModal from '../components/StudentFormModal';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
@@ -62,10 +63,10 @@ export default function StudentDetailPage() {
   if (loading) {
     return (
       <div className="card" style={{ padding: 28 }}>
-        <div className="skeleton" style={{ height: 80, marginBottom: 24, borderRadius: 16 }} />
+        <div className="skeleton" style={{ height: 84, marginBottom: 24, borderRadius: 12 }} />
         <div className="detail-grid">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="skeleton" style={{ height: 74, borderRadius: 14 }} />
+            <div key={i} className="skeleton" style={{ height: 74, borderRadius: 12 }} />
           ))}
         </div>
       </div>
@@ -100,33 +101,26 @@ export default function StudentDetailPage() {
     <div>
       <div style={{ marginBottom: 18 }}>
         <Link to="/students" className="btn btn-ghost btn-sm" style={{ paddingLeft: 6 }}>
-          <ArrowLeft size={16} />
-          Back to Students
+          <ArrowLeft size={15} />
+          Back to Student Directory
         </Link>
       </div>
 
-      <div className="card" style={{ padding: 28, marginBottom: 20 }}>
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 20,
-            paddingBottom: 24,
-            marginBottom: 24,
-            borderBottom: '1px solid var(--border-subtle)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+      <article className="card dossier-card">
+        <BotanicalSprig className="dossier-sprig" />
+        <div className="dossier-head">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 18, position: 'relative', zIndex: 1 }}>
             <div
               className={`avatar avatar-lg ${getAvatarVariant(student.rollNumber || student.fullName)}`}
             >
               {getInitials(student.fullName)}
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: '1.55rem', fontWeight: 800 }}>{student.fullName}</h1>
+              <span className="og-form-kicker" style={{ marginBottom: 4 }}>
+                Student Dossier
+              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                <h1 className="dossier-name">{student.fullName}</h1>
                 <span
                   className={`badge ${student.status === 'Active' ? 'badge-active' : 'badge-inactive'}`}
                 >
@@ -134,29 +128,19 @@ export default function StudentDetailPage() {
                   {student.status}
                 </span>
               </div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: 14,
-                  marginTop: 8,
-                  fontSize: '0.88rem',
-                  color: 'var(--text-secondary)',
-                }}
-              >
+              <div className="dossier-meta">
                 <span className="badge-roll">{student.rollNumber}</span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span className="dossier-contact">
                   <Mail size={14} /> {student.email}
                 </span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span className="dossier-contact">
                   <Phone size={14} /> {student.phone}
                 </span>
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: 10 }}>
+          <div style={{ display: 'flex', gap: 10, position: 'relative', zIndex: 1 }}>
             <button type="button" className="btn btn-secondary" onClick={() => setEditOpen(true)}>
               <Pencil size={15} />
               Edit Profile
@@ -170,7 +154,7 @@ export default function StudentDetailPage() {
 
         <div className="detail-grid">
           <div className="detail-item">
-            <div className="detail-label">Course</div>
+            <div className="detail-label">Course Program</div>
             <div className="detail-value">{student.course}</div>
           </div>
           <div className="detail-item">
@@ -186,7 +170,7 @@ export default function StudentDetailPage() {
             <div className="detail-value">{student.semester}</div>
           </div>
           <div className="detail-item">
-            <div className="detail-label">Created On</div>
+            <div className="detail-label">Recorded On</div>
             <div className="detail-value">{formatDate(student.createdAt)}</div>
           </div>
           <div className="detail-item">
@@ -194,7 +178,7 @@ export default function StudentDetailPage() {
             <div className="detail-value">{formatDate(student.updatedAt)}</div>
           </div>
         </div>
-      </div>
+      </article>
 
       <StudentFormModal
         isOpen={editOpen}
@@ -214,4 +198,3 @@ export default function StudentDetailPage() {
     </div>
   );
 }
-

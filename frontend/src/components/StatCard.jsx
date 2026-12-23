@@ -1,16 +1,24 @@
 import SpotlightCard from './SpotlightCard';
 import AnimatedCounter from './AnimatedCounter';
 
-export default function StatCard({ label, value, secondValue, hint, icon: Icon, tone = 'indigo', index = 0 }) {
+export default function StatCard({
+  label,
+  value,
+  secondValue,
+  hint,
+  icon: Icon,
+  tone = 'forest',
+  index = 0,
+}) {
   return (
-    <SpotlightCard className="stat-card" index={index}>
-      <div style={{ position: 'relative', zIndex: 1 }}>
+    <SpotlightCard className={`stat-card tone-${tone}`} index={index}>
+      <div className="stat-card-body">
         <div className="stat-label">{label}</div>
         <div className="stat-value">
           {secondValue !== undefined ? (
             <>
               <AnimatedCounter value={value} />
-              <span style={{ opacity: 0.45, margin: '0 4px', fontSize: '1.5rem' }}>/</span>
+              <span className="stat-slash">/</span>
               <AnimatedCounter value={secondValue} />
             </>
           ) : (
@@ -19,8 +27,8 @@ export default function StatCard({ label, value, secondValue, hint, icon: Icon, 
         </div>
         {hint && <div className="stat-hint">{hint}</div>}
       </div>
-      <div className={`stat-icon ${tone}`} style={{ position: 'relative', zIndex: 1 }}>
-        <Icon size={22} />
+      <div className={`stat-icon ${tone}`}>
+        <Icon size={20} strokeWidth={1.75} />
       </div>
     </SpotlightCard>
   );

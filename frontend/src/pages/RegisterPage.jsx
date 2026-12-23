@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { User, Mail, Lock, Eye, EyeOff, Loader2, AlertCircle, ArrowRight } from 'lucide-react';
 import AuthLayout from '../layouts/AuthLayout';
 import { useAuth } from '../context/AuthContext';
@@ -7,7 +8,13 @@ import { useToast } from '../context/ToastContext';
 import { getErrorMessage, getFieldErrors } from '../services/api';
 import { calculatePasswordStrength } from '../components/helpers';
 
-const STRENGTH_COLORS = ['#e2e8f0', '#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
+const STRENGTH_COLORS = [
+  'var(--border-light)',
+  'var(--danger)',
+  'var(--warning)',
+  'var(--accent-sage)',
+  'var(--success)',
+];
 const STRENGTH_LABELS = ['', 'Weak', 'Fair', 'Good', 'Strong'];
 
 export default function RegisterPage() {
@@ -38,7 +45,11 @@ export default function RegisterPage() {
     }
     if (form.password.length < 8) {
       next.password = 'Password must be at least 8 characters long.';
-    } else if (!/[A-Z]/.test(form.password) || !/[a-z]/.test(form.password) || !/[0-9]/.test(form.password)) {
+    } else if (
+      !/[A-Z]/.test(form.password) ||
+      !/[a-z]/.test(form.password) ||
+      !/[0-9]/.test(form.password)
+    ) {
       next.password = 'Include uppercase, lowercase, and at least one number.';
     }
     if (form.password !== form.confirmPassword) {
@@ -67,7 +78,7 @@ export default function RegisterPage() {
         password: form.password,
         confirmPassword: form.confirmPassword,
       });
-      toast.success(`Account created! Welcome, ${user?.name || 'User'}.`, 'Welcome Aboard');
+      toast.success(`Account created. Welcome, ${user?.name || 'User'}.`, 'Welcome');
       navigate('/dashboard', { replace: true });
     } catch (err) {
       const apiFieldErrors = getFieldErrors(err);
@@ -81,18 +92,26 @@ export default function RegisterPage() {
   };
 
   return (
-    <AuthLayout>
-      <div className="auth-card-header">
-        <h2>Create your account</h2>
-        <p>Start managing your student records securely in seconds.</p>
+    <AuthLayout kicker="Registration · New Account">
+      <div className="og-form-head">
+        <span className="og-form-kicker">Create Account</span>
+        <h1 className="og-form-title">Begin Your Workspace</h1>
+        <p className="og-form-subtitle">
+          Establish your private, database-backed workspace for managing academic records.
+        </p>
       </div>
 
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         {serverError && (
-          <div className="alert-banner error" role="alert">
-            <AlertCircle size={17} style={{ flexShrink: 0, marginTop: 1 }} />
+          <motion.div
+            className="alert-banner error"
+            role="alert"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
             <span>{serverError}</span>
-          </div>
+          </motion.div>
         )}
 
         <div className="form-group">
@@ -101,7 +120,7 @@ export default function RegisterPage() {
           </label>
           <div className="input-wrapper">
             <span className="input-icon">
-              <User size={17} />
+              <User size={16} strokeWidth={1.8} />
             </span>
             <input
               id="reg-name"
@@ -122,14 +141,14 @@ export default function RegisterPage() {
           </label>
           <div className="input-wrapper">
             <span className="input-icon">
-              <Mail size={17} />
+              <Mail size={16} strokeWidth={1.8} />
             </span>
             <input
               id="reg-email"
               type="email"
               autoComplete="email"
               className={`form-input has-icon ${errors.email ? 'error' : ''}`}
-              placeholder="you@example.com"
+              placeholder="name@institution.edu"
               value={form.email}
               onChange={handleChange('email')}
             />
@@ -143,14 +162,14 @@ export default function RegisterPage() {
           </label>
           <div className="input-wrapper">
             <span className="input-icon">
-              <Lock size={17} />
+              <Lock size={16} strokeWidth={1.8} />
             </span>
             <input
               id="reg-password"
               type={showPassword ? 'text' : 'password'}
               autoComplete="new-password"
               className={`form-input has-icon has-action ${errors.password ? 'error' : ''}`}
-              placeholder="Min. 8 chars (A-Z, a-z, 0-9)"
+              placeholder="Min. 8 chars (A–Z, a–z, 0–9)"
               value={form.password}
               onChange={handleChange('password')}
             />
@@ -160,7 +179,7 @@ export default function RegisterPage() {
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
-              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+              {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
           {form.password && (
@@ -172,7 +191,7 @@ export default function RegisterPage() {
                     className="password-bar"
                     style={{
                       backgroundColor:
-                        strength >= level ? STRENGTH_COLORS[strength] : '#e2e8f0',
+                        strength >= level ? STRENGTH_COLORS[strength] : 'var(--border-light)',
                     }}
                   />
                 ))}
@@ -191,7 +210,7 @@ export default function RegisterPage() {
           </label>
           <div className="input-wrapper">
             <span className="input-icon">
-              <Lock size={17} />
+              <Lock size={16} strokeWidth={1.8} />
             </span>
             <input
               id="reg-confirm"
@@ -206,30 +225,33 @@ export default function RegisterPage() {
           {errors.confirmPassword && <span className="form-error">{errors.confirmPassword}</span>}
         </div>
 
-        <button
+        <motion.button
           type="submit"
-          className="btn btn-primary"
-          style={{ width: '100%', height: 45, marginTop: 4 }}
+          whileTap={{ scale: 0.985 }}
+          className="btn btn-primary og-auth-submit"
           disabled={submitting}
         >
           {submitting ? (
             <>
-              <Loader2 size={17} className="spin" />
+              <Loader2 size={16} className="spin" />
               Creating account…
             </>
           ) : (
             <>
-              Create Account
-              <ArrowRight size={17} />
+              <span>Create Account</span>
+              <ArrowRight size={16} />
             </>
           )}
-        </button>
+        </motion.button>
       </form>
 
+      <div className="og-auth-divider">
+        <span />
+      </div>
+
       <p className="auth-switch">
-        Already have an account? <Link to="/login">Sign in</Link>
+        Already registered? <Link to="/login">Sign in to your account</Link>
       </p>
     </AuthLayout>
   );
 }
-

@@ -9,6 +9,7 @@ import {
   Download,
   Moon,
   Sun,
+  Monitor,
   LogOut,
   ArrowRight,
   Loader2,
@@ -23,7 +24,7 @@ import { getAvatarVariant, getInitials } from './helpers';
 
 export default function CommandPalette({ isOpen, onClose }) {
   const navigate = useNavigate();
-  const { isDark, toggleTheme } = useTheme();
+  const { mode, setThemeMode } = useTheme();
   const { logout } = useAuth();
   const toast = useToast();
 
@@ -107,11 +108,25 @@ export default function CommandPalette({ isOpen, onClose }) {
         },
       },
       {
-        id: 'toggle-theme',
-        group: 'Preferences',
-        label: isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
-        icon: isDark ? Sun : Moon,
-        run: () => toggleTheme(),
+        id: 'theme-light',
+        group: 'Theme',
+        label: `Theme: Light Mode${mode === 'light' ? ' (Active)' : ''}`,
+        icon: Sun,
+        run: () => setThemeMode('light'),
+      },
+      {
+        id: 'theme-dark',
+        group: 'Theme',
+        label: `Theme: Dark Mode${mode === 'dark' ? ' (Active)' : ''}`,
+        icon: Moon,
+        run: () => setThemeMode('dark'),
+      },
+      {
+        id: 'theme-system',
+        group: 'Theme',
+        label: `Theme: System Default${mode === 'system' ? ' (Active)' : ''}`,
+        icon: Monitor,
+        run: () => setThemeMode('system'),
       },
       {
         id: 'logout',
@@ -125,7 +140,7 @@ export default function CommandPalette({ isOpen, onClose }) {
         },
       },
     ],
-    [isDark, toggleTheme, navigate, logout, toast]
+    [mode, setThemeMode, navigate, logout, toast]
   );
 
   const filteredActions = useMemo(() => {
@@ -284,3 +299,4 @@ export default function CommandPalette({ isOpen, onClose }) {
     </AnimatePresence>
   );
 }
+

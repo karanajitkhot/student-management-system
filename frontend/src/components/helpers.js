@@ -5,7 +5,7 @@ export function getInitials(name = '') {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-const AVATAR_VARIANTS = ['', 'avatar-teal', 'avatar-rose', 'avatar-amber', 'avatar-emerald'];
+const AVATAR_VARIANTS = ['avatar-forest', 'avatar-bronze', 'avatar-sage', 'avatar-olive', 'avatar-umber'];
 
 export function getAvatarVariant(seed = '') {
   let hash = 0;
@@ -34,4 +34,3 @@ export function calculatePasswordStrength(password = '') {
   if (/[^A-Za-z0-9]/.test(password)) score += 1;
   return score;
 }
-

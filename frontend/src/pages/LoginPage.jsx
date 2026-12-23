@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { Mail, Lock, Eye, EyeOff, Loader2, AlertCircle, ArrowRight } from 'lucide-react';
 import AuthLayout from '../layouts/AuthLayout';
 import { useAuth } from '../context/AuthContext';
@@ -48,7 +49,7 @@ export default function LoginPage() {
         email: form.email.trim().toLowerCase(),
         password: form.password,
       });
-      toast.success(`Welcome back, ${user?.name || 'User'}!`, 'Signed In');
+      toast.success(`Welcome back, ${user?.name || 'User'}.`, 'Signed In');
       navigate(redirectPath, { replace: true });
     } catch (err) {
       const msg = getErrorMessage(err, 'Invalid email or password.');
@@ -60,18 +61,26 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthLayout>
-      <div className="auth-card-header">
-        <h2>Welcome back</h2>
-        <p>Sign in to access your Student Management System dashboard.</p>
+    <AuthLayout kicker="Sign In · Academic Portal">
+      <div className="og-form-head">
+        <span className="og-form-kicker">Welcome Back</span>
+        <h1 className="og-form-title">Enter the Registry</h1>
+        <p className="og-form-subtitle">
+          Sign in with your account credentials to manage student records and analytics.
+        </p>
       </div>
 
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         {serverError && (
-          <div className="alert-banner error" role="alert">
-            <AlertCircle size={17} style={{ flexShrink: 0, marginTop: 1 }} />
+          <motion.div
+            className="alert-banner error"
+            role="alert"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
             <span>{serverError}</span>
-          </div>
+          </motion.div>
         )}
 
         <div className="form-group">
@@ -80,14 +89,14 @@ export default function LoginPage() {
           </label>
           <div className="input-wrapper">
             <span className="input-icon">
-              <Mail size={17} />
+              <Mail size={16} strokeWidth={1.8} />
             </span>
             <input
               id="login-email"
               type="email"
               autoComplete="email"
               className={`form-input has-icon ${errors.email ? 'error' : ''}`}
-              placeholder="you@example.com"
+              placeholder="name@institution.edu"
               value={form.email}
               onChange={handleChange('email')}
             />
@@ -101,7 +110,7 @@ export default function LoginPage() {
           </label>
           <div className="input-wrapper">
             <span className="input-icon">
-              <Lock size={17} />
+              <Lock size={16} strokeWidth={1.8} />
             </span>
             <input
               id="login-password"
@@ -118,36 +127,39 @@ export default function LoginPage() {
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
-              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+              {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
           {errors.password && <span className="form-error">{errors.password}</span>}
         </div>
 
-        <button
+        <motion.button
           type="submit"
-          className="btn btn-primary"
-          style={{ width: '100%', height: 45, marginTop: 4 }}
+          whileTap={{ scale: 0.985 }}
+          className="btn btn-primary og-auth-submit"
           disabled={submitting}
         >
           {submitting ? (
             <>
-              <Loader2 size={17} className="spin" />
+              <Loader2 size={16} className="spin" />
               Signing in…
             </>
           ) : (
             <>
-              Sign In
-              <ArrowRight size={17} />
+              <span>Sign In</span>
+              <ArrowRight size={16} />
             </>
           )}
-        </button>
+        </motion.button>
       </form>
 
+      <div className="og-auth-divider">
+        <span />
+      </div>
+
       <p className="auth-switch">
-        Don&apos;t have an account? <Link to="/register">Create an account</Link>
+        New to the platform? <Link to="/register">Create an account</Link>
       </p>
     </AuthLayout>
   );
 }
-
