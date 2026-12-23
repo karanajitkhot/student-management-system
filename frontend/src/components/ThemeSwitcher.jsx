@@ -47,3 +47,4 @@ export default function ThemeSwitcher({ layoutId = 'theme-pill', compact = false
     </div>
   );
 }
+
